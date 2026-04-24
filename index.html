@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolutions Venezuela C.A. - Tecnología al Alcance de Todos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --azul-corp: #0033A0;
+            --naranja-corp: #FF6B35;
+            --gris-fondo: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--gris-fondo);
+            color: #333;
+        }
+
+        .gradient-brand {
+            background: linear-gradient(135deg, var(--naranja-corp) 0%, var(--azul-corp) 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--naranja-corp), var(--azul-corp));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--naranja-corp);
+        }
+
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Estilo para el buscador */
+        .search-container input:focus {
+            border-color: var(--naranja-corp);
+            box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (2 Filas según boceto) -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <!-- Fila 1: Logo y Navegación -->
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <!-- Icono de Logo Abstracto (Basado en concepto 3) -->
+                <svg width="40" height="40" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:var(--naranja-corp);stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:var(--azul-corp);stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 10 C30 35 20 50 20 65 A30 30 0 0 0 80 65 C80 50 70 35 50 10" fill="none" stroke="url(#logoGrad)" stroke-width="8" />
+                    <circle cx="50" cy="65" r="12" fill="url(#logoGrad)" />
+                    <rect x="46" y="40" width="8" height="15" rx="4" fill="url(#logoGrad)" />
+                </svg>
+                <div>
+                    <h1 class="text-xl font-bold leading-tight" style="color: var(--azul-corp);">TechSolutions</h1>
+                    <p class="text-xs font-semibold tracking-widest text-gray-500 uppercase">Venezuela C.A.</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex space-x-6 font-medium text-gray-600">
+                <a href="#" class="nav-link text-blue-800">Inicio</a>
+                <a href="#productos" class="nav-link">Productos</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#" class="nav-link">Blog</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+        </div>
+
+        <!-- Fila 2: Buscador y Carrito -->
+        <div class="bg-gray-50 border-t border-gray-100">
+            <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="relative w-full max-w-xl search-container">
+                    <input type="text" placeholder="¿Qué estás buscando hoy? (Laptops, PCs, Accesorios...)" 
+                           class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 outline-none text-sm transition-all">
+                    <i class="fa fa-search absolute left-4 top-3 text-gray-400"></i>
+                </div>
+                <div class="flex items-center ml-4 space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-blue-800 transition-colors">
+                        <i class="fa fa-shopping-cart text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] rounded-full w-5 h-5 flex items-center justify-center font-bold">0</span>
+                    </button>
+                    <button class="md:hidden text-gray-600">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden bg-white py-12 lg:py-20">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center">
+            <div class="lg:w-1/2 mb-10 lg:mb-0 text-center lg:text-left">
+                <span class="inline-block px-4 py-1 rounded-full bg-blue-100 text-blue-800 text-sm font-bold mb-4 uppercase tracking-wider">
+                    Nuevos Ingresos 2026
+                </span>
+                <h2 class="text-4xl lg:text-6xl font-extrabold mb-6 leading-tight">
+                    Tecnología al <span class="text-gradient">Alcance de Todos</span>
+                </h2>
+                <p class="text-gray-600 text-lg mb-8 max-w-lg mx-auto lg:mx-0">
+                    Equipos de alto rendimiento, accesorios de última generación y soporte técnico especializado para potenciar tus metas.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#productos" class="px-8 py-4 rounded-xl text-white font-bold transition-all hover:scale-105 shadow-lg gradient-brand">
+                        Ver Productos
+                    </a>
+                    <a href="#servicios" class="px-8 py-4 rounded-xl border-2 border-blue-800 text-blue-800 font-bold transition-all hover:bg-blue-50">
+                        Soporte Técnico
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative">
+                <!-- Imagen de Laptop (Placeholder estilo mockup anterior) -->
+                <div class="relative z-10 p-4">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=1000" 
+                         alt="Laptop de Alto Rendimiento" 
+                         class="rounded-3xl shadow-2xl border-8 border-white">
+                </div>
+                <!-- Elementos decorativos abstractos -->
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-orange-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse"></div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS DESTACADAS -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-2xl font-bold mb-8 text-center">Explora por Categoría</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Item Categoría -->
+                <div class="flex flex-col items-center p-6 rounded-2xl bg-gray-50 hover:bg-blue-50 transition-colors cursor-pointer group">
+                    <div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-laptop text-2xl text-blue-700"></i>
+                    </div>
+                    <span class="font-bold text-gray-700">Laptops</span>
+                </div>
+                <div class="flex flex-col items-center p-6 rounded-2xl bg-gray-50 hover:bg-blue-50 transition-colors cursor-pointer group">
+                    <div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-mobile-screen-button text-2xl text-orange-500"></i>
+                    </div>
+                    <span class="font-bold text-gray-700">Celulares</span>
+                </div>
+                <div class="flex flex-col items-center p-6 rounded-2xl bg-gray-50 hover:bg-blue-50 transition-colors cursor-pointer group">
+                    <div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-plug text-2xl text-blue-700"></i>
+                    </div>
+                    <span class="font-bold text-gray-700">Accesorios</span>
+                </div>
+                <div class="flex flex-col items-center p-6 rounded-2xl bg-gray-50 hover:bg-blue-50 transition-colors cursor-pointer group">
+                    <div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa fa-desktop text-2xl text-orange-500"></i>
+                    </div>
+                    <span class="font-bold text-gray-700">PCs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS (CATÁLOGO) -->
+    <section id="productos" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h3 class="text-3xl font-bold mb-2">Productos Destacados</h3>
+                    <p class="text-gray-500">Calidad garantizada en cada equipo.</p>
+                </div>
+                <a href="#" class="text-blue-800 font-bold hover:underline">Ver todo el catálogo <i class="fa fa-arrow-right ml-2"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Tarjeta Producto 1 -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden border border-gray-100 flex flex-col h-full">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=600" alt="Laptop Pro" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase">Nuevo</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h4 class="font-bold text-lg mb-2">Laptop High-End Model 2</h4>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">Procesador i7, 16GB RAM, 512GB SSD. Perfecta para diseño y multitarea.</p>
+                        <div class="mt-auto">
+                            <p class="text-2xl font-black text-blue-900 mb-4">$1,599</p>
+                            <button class="w-full py-3 rounded-xl bg-gray-100 text-gray-800 font-bold hover:bg-blue-800 hover:text-white transition-all flex items-center justify-center gap-2">
+                                <i class="fa fa-cart-plus"></i> Añadir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Producto 2 -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden border border-gray-100 flex flex-col h-full">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=600" alt="Smartphone" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h4 class="font-bold text-lg mb-2">Smartphone Plus Ultra</h4>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">Cámara de 108MP, Batería de larga duración y carga ultra rápida.</p>
+                        <div class="mt-auto">
+                            <p class="text-2xl font-black text-blue-900 mb-4">$1,199</p>
+                            <button class="w-full py-3 rounded-xl bg-gray-100 text-gray-800 font-bold hover:bg-blue-800 hover:text-white transition-all flex items-center justify-center gap-2">
+                                <i class="fa fa-cart-plus"></i> Añadir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Producto 3 -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden border border-gray-100 flex flex-col h-full">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=600" alt="Headphones" class="w-full h-48 object-cover">
+                        <span class="absolute top-4 left-4 bg-blue-800 text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase">Promo</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h4 class="font-bold text-lg mb-2">Audífonos Noise Canceling</h4>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">Cancelación de ruido activa, sonido HD y 40 horas de autonomía.</p>
+                        <div class="mt-auto">
+                            <p class="text-2xl font-black text-blue-900 mb-4">$149</p>
+                            <button class="w-full py-3 rounded-xl bg-gray-100 text-gray-800 font-bold hover:bg-blue-800 hover:text-white transition-all flex items-center justify-center gap-2">
+                                <i class="fa fa-cart-plus"></i> Añadir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Producto 4 -->
+                <div class="product-card bg-white rounded-3xl overflow-hidden border border-gray-100 flex flex-col h-full">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&q=80&w=600" alt="Desktop PC" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h4 class="font-bold text-lg mb-2">Powerful Desktop Gaming</h4>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-2">RTX 4070, 32GB RAM, Iluminación RGB personalizable. Máximo poder.</p>
+                        <div class="mt-auto">
+                            <p class="text-2xl font-black text-blue-900 mb-4">$1,999</p>
+                            <button class="w-full py-3 rounded-xl bg-gray-100 text-gray-800 font-bold hover:bg-blue-800 hover:text-white transition-all flex items-center justify-center gap-2">
+                                <i class="fa fa-cart-plus"></i> Añadir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER PROMOCIONAL -->
+    <section class="container mx-auto px-4 mb-16">
+        <div class="rounded-3xl gradient-brand p-8 md:p-12 relative overflow-hidden text-white flex flex-col md:flex-row items-center justify-between shadow-2xl">
+            <div class="z-10 text-center md:text-left mb-8 md:mb-0">
+                <h3 class="text-4xl font-black mb-4">¡Ofertas de Locura!</h3>
+                <p class="text-xl opacity-90 mb-6">Hasta un <span class="font-bold text-2xl underline">30% de Descuento</span> en equipos seleccionados.</p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <div class="bg-white/20 backdrop-blur-md rounded-lg p-3 text-center min-w-[70px]">
+                        <span class="block text-2xl font-bold">00</span>
+                        <span class="text-[10px] uppercase">Días</span>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-md rounded-lg p-3 text-center min-w-[70px]">
+                        <span class="block text-2xl font-bold">12</span>
+                        <span class="text-[10px] uppercase">Horas</span>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-md rounded-lg p-3 text-center min-w-[70px]">
+                        <span class="block text-2xl font-bold">32</span>
+                        <span class="text-[10px] uppercase">Min</span>
+                    </div>
+                </div>
+            </div>
+            <div class="z-10">
+                <button class="bg-white text-blue-900 px-10 py-4 rounded-xl font-black text-lg shadow-xl hover:bg-gray-100 transition-all active:scale-95">
+                    Ver Ofertas Ahora
+                </button>
+            </div>
+            <!-- Decoración -->
+            <div class="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-2xl"></div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold mb-12 text-center">Lo que dicen nuestros clientes</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-blue-800/50 p-8 rounded-3xl border border-blue-700">
+                    <div class="flex justify-center mb-4 text-orange-400">
+                        <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    </div>
+                    <p class="italic mb-6">"Excelente servicio y productos de primera calidad. Compré mi laptop gamer aquí y el soporte post-venta fue impecable."</p>
+                    <p class="font-bold">Sofía C. - Caracas</p>
+                </div>
+                <div class="bg-blue-800/50 p-8 rounded-3xl border border-blue-700">
+                    <div class="flex justify-center mb-4 text-orange-400">
+                        <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    </div>
+                    <p class="italic mb-6">"El soporte técnico me salvó la vida. Repararon mi equipo de trabajo en tiempo récord. ¡100% recomendados!"</p>
+                    <p class="font-bold">Luis M. - Maracaibo</p>
+                </div>
+                <div class="bg-blue-800/50 p-8 rounded-3xl border border-blue-700">
+                    <div class="flex justify-center mb-4 text-orange-400">
+                        <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    </div>
+                    <p class="italic mb-6">"Encontré todo lo que buscaba para equipar mi oficina. Los mejores precios y una atención muy amable en Valencia."</p>
+                    <p class="font-bold">Ana V. - Valencia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 rounded bg-white p-1">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <path d="M50 10 C30 35 20 50 20 65 A30 30 0 0 0 80 65 C80 50 70 35 50 10" fill="none" stroke="#0033A0" stroke-width="12" />
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-white">TechSolutions</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">Expertos en venta de hardware, accesorios y soluciones técnicas avanzadas en todo el territorio nacional.</p>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-6">Información de Contacto</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa fa-location-dot mt-1 text-orange-500"></i>
+                            <span>Av. Francisco de Miranda, Chacao, Caracas, Venezuela.</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa fa-phone text-orange-500"></i>
+                            <span>+58 (212) 555-7788</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa fa-envelope text-orange-500"></i>
+                            <span>contacto@techsolutions.com.ve</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-6">Enlaces Rápidos</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Términos y Condiciones</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Políticas de Garantía</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Preguntas Frecuentes (FAQs)</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Trabaja con Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-bold mb-6">Síguenos y Paga</h5>
+                    <div class="flex space-x-4 mb-8">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-orange-500 hover:text-white transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-600 hover:text-white transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" class="h-6 bg-white rounded px-1">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-6 bg-white rounded px-1">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" class="h-6 bg-white rounded px-1">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center text-xs">
+                <p>&copy; 2026 TechSolutions Venezuela C.A. Todos los derechos reservados. Rif: J-12345678-9</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
